@@ -88,10 +88,7 @@ function dotOf(d) {
 }
 
 function kickSizeOf(s, d) {
-  const fromDest = d && d.kickTranscode;
-  const raw = fromDest || (s && s.kickTranscode) || "720p60";
-  if (raw === "copy" || raw === "off") return "copy";
-  return raw === "1080p60" ? "1080p60" : "720p60";
+  return (d && d.kickTranscode) || (s && s.kickTranscode) || "720p60";
 }
 
 function metaOf(d) {
