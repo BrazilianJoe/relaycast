@@ -67,13 +67,9 @@ def load() -> dict:
         _write(cfg)
         return cfg
     with CONFIG_PATH.open() as fh:
-        cfg = json.load(fh)
-    had_rumble_page = any(
-        d.get("id") == "rumble" and "page_url" in d for d in cfg.get("destinations", [])
-    )
-    missing = "kick_transcode" not in cfg
-    cfg = _merge_builtins(cfg)
-    if missing or not had_rumble_page:
+        on_disk = json.load(fh)
+    cfg = _merge_builtins(deepcopy(on_disk))
+    if cfg != on_disk:
         _write(cfg)
     return cfg
 
