@@ -36,7 +36,6 @@ def kick_transcode(cfg: dict | None = None) -> str:
 
 
 def kick_live_size(mode: str) -> str:
-    """Empty means Kick live is copy-only."""
     parsed = parse_kick_transcode(mode) or DEFAULT_KICK_TRANSCODE
     return "" if parsed == "copy" else parsed
 
